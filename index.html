@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; connect-src 'self'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0b5d63">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -24,19 +24,21 @@
   <h1>YouTube Studioのzipを、ここに落とす</h1>
   <button id="open2" class="main">ファイルを選ぶ</button>
   <ol><li>アナリティクスの詳細モードで「コンテンツ」を表示</li><li>「視聴を継続」と「平均視聴割合」も入れて、CSVで書き出す</li><li>できたzipを、そのままここに落とす</li></ol>
-  <p>このブラウザの中だけで読み、どこにも送りません。</p>
+  <p>期間や指標の違うzipも、まとめて落とせます。</p>
+  <p>CSVの数字はこのブラウザの中だけで読み、どこにも送りません。動画を開いた時だけ、YouTubeの再生画面を読み込みます。</p>
 </div></div>
 
 <main>
   <div id="kpi"></div>
-  <section class="day"><div class="h"><h2 id="dayT"></h2><span id="trend"></span><div id="span" class="seg" role="group" aria-label="グラフの期間"></div></div><svg id="day" role="img" aria-label="日ごとの推移"></svg></section>
+  <section class="day"><div class="h"><h2 class="sr">推移</h2><select id="met" aria-label="推移の指標"></select><span id="trend"></span><div id="mode" class="seg" role="group" aria-label="推移の見方"></div><div id="span" class="seg" role="group" aria-label="グラフの期間"></div></div><div id="dayBox"><svg id="day" role="img" aria-label="日ごとの推移"></svg><div id="five" hidden></div><div id="miss" hidden></div></div></section>
   <section class="mix"><div class="h"><h2>視聴の内訳</h2></div><div id="mix"></div></section>
   <section class="why"><div class="h"><h2>伸びた動画の特徴</h2><button class="q" id="whyQ" aria-label="比べ方の説明">?</button></div><div id="why"></div></section>
-  <section class="vids"><div class="h"><h2>動画</h2><label class="sr" for="sort">並べ方</label><select id="sort"></select><input id="q" type="search" placeholder="題名で探す" aria-label="題名で探す"></div>
+  <section class="vids"><div class="h"><h2>動画</h2><label class="sr" for="sort">並べ方</label><select id="sort"></select><input id="q" type="search" placeholder="題名で探す" aria-label="題名で探す"><button id="full">表</button></div>
     <ol id="list"></ol><button id="more">すべて見る</button></section>
 </main>
 <div id="tip" hidden></div>
 <dialog id="dlg" class="side" aria-labelledby="dlgT"></dialog>
+<dialog id="all" aria-labelledby="allT"><div class="dh"><h2 id="allT">全部の指標</h2><span id="allN"></span><button data-x>閉じる</button></div><div id="allB"></div></dialog>
 <dialog id="rep" aria-labelledby="repT"><div class="dh"><h2 id="repT">報告用のまとめ</h2><button data-x>閉じる</button></div><p id="repB"></p><button id="copy" class="main">コピーする</button></dialog>
 <dialog id="help" aria-labelledby="helpT"><div class="dh"><h2 id="helpT">比べ方</h2><button data-x>閉じる</button></div><div id="helpB"></div>
   <label class="cond">比べる動画の条件：視聴 <select id="min"><option>0</option><option>50</option><option>100</option><option>500</option><option>1000</option><option>5000</option><option>10000</option></select> 回以上</label></dialog>
