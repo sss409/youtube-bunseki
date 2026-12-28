@@ -10,31 +10,35 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css"></head><body class="blank">
-<div class="top"><div class="in">
-  <div class="bar"><div><strong>YouTube分析 <small id="ver"></small></strong><div class="file" id="file"></div></div>
-    <button class="open" id="open">CSV・zipを開く</button><input type="file" id="pick" accept=".csv,.zip" multiple hidden></div>
-  <div id="msg" role="status" hidden></div>
-  <div class="empty"><h2>CSVを落とすと、ここに分析が出ます</h2>
-  <ol><li>YouTube Studioのアナリティクスで詳細モードを開き、「コンテンツ」を表示する</li><li>「視聴を継続」と「平均視聴割合」も入れて、CSVで書き出す</li><li>できたzipを、そのままこの画面に落とすか、「CSV・zipを開く」で選ぶ</li></ol>
-  <p>CSVはこのブラウザの中だけで読み、どこにも送りません。</p></div>
-  <h1 id="h1"></h1>
-  <div class="tabs" id="tabs" role="group" aria-label="動画の種類"></div>
-  <div class="kpi" id="kpi"></div>
-  <div id="dayBox"><div class="ch"><strong id="dayT"></strong><span id="dayN"></span><label id="spanL">グラフの期間 <select id="span"><option value="0">すべて</option><option value="365">直近1年</option><option value="90">直近90日</option><option value="28">直近28日</option></select></label></div><svg id="day" role="img" aria-label="日ごとの推移"></svg></div>
-</div></div>
-<main class="in">
-<section><div class="head"><div><h2>伸びた動画</h2><p class="mute" id="listN"></p></div>
-  <div class="ctl"><label>並べ方 <select id="sort"></select></label><input id="q" type="search" placeholder="題名で探す" aria-label="題名で探す"></div></div>
-  <ol id="list"></ol><button id="more"></button></section>
-<section><div class="head"><div><h2>理由の手がかり</h2><p class="mute" id="whyN"></p></div>
-  <label class="cond">比べるのは視聴 <select id="min"><option>0</option><option>10</option><option>100</option><option>500</option><option>1000</option><option>5000</option><option>10000</option></select> 回以上</label></div>
-  <div class="two" id="why"><div id="scBox"><h3 id="scT"></h3><p class="mute">点を押すと動画の詳しい数字が開きます。大きい点ほど視聴が多い動画です。</p><svg id="sc" role="img" aria-label="動画の散布図"></svg></div>
-  <div><h3 id="cmpT"></h3><p class="mute" id="cmpN"></p><div class="cmp" id="cmp"></div></div></div>
-  <p class="note">一緒に動いている数字を並べたもので、これが原因とは言い切れません。題材や公開時期、外からの流入はCSVに入っていません。</p></section>
-<section><div class="head"><div><h2>報告用のまとめ</h2><p class="mute">上で選んでいる種類と条件に合わせて変わります。</p></div><button id="copy">まとめをコピー</button></div><p id="rep"></p></section>
-<footer>CSVはこのブラウザの中だけで読み、どこにも送りません。ページを閉じると読んだ数字は消えます。手で直した動画の種類だけ、このブラウザに残ります。</footer>
-</main>
-<div id="tip" hidden></div><dialog id="dlg" aria-labelledby="dlgT"></dialog>
+<link rel="stylesheet" href="style.css">
+</head><body class="blank">
+<header>
+  <div class="who"><b id="name">YouTube分析</b><span id="range"></span></div>
+  <div id="tabs" role="group" aria-label="動画の種類"></div>
+  <div class="act"><button id="sum">まとめ</button><button id="open" class="main">CSVを開く</button></div>
+  <input type="file" id="pick" accept=".csv,.zip" multiple hidden>
+</header>
+<div id="msg" role="status" hidden><span></span><button aria-label="閉じる">×</button></div>
 
-<script type="module" src="js/app.js"></script></body></html>
+<div class="empty"><div>
+  <h1>YouTube Studioのzipを、ここに落とす</h1>
+  <button id="open2" class="main">ファイルを選ぶ</button>
+  <ol><li>アナリティクスの詳細モードで「コンテンツ」を表示</li><li>「視聴を継続」と「平均視聴割合」も入れて、CSVで書き出す</li><li>できたzipを、そのままここに落とす</li></ol>
+  <p>このブラウザの中だけで読み、どこにも送りません。</p>
+</div></div>
+
+<main>
+  <div id="kpi"></div>
+  <section class="day"><div class="h"><h2 id="dayT"></h2><span id="trend"></span><div id="span" class="seg" role="group" aria-label="グラフの期間"></div></div><svg id="day" role="img" aria-label="日ごとの推移"></svg></section>
+  <section class="mix"><div class="h"><h2>視聴の内訳</h2></div><div id="mix"></div></section>
+  <section class="why"><div class="h"><h2>伸びた動画の特徴</h2><button class="q" id="whyQ" aria-label="比べ方の説明">?</button></div><div id="why"></div></section>
+  <section class="vids"><div class="h"><h2>動画</h2><label class="sr" for="sort">並べ方</label><select id="sort"></select><input id="q" type="search" placeholder="題名で探す" aria-label="題名で探す"></div>
+    <ol id="list"></ol><button id="more">すべて見る</button></section>
+</main>
+<div id="tip" hidden></div>
+<dialog id="dlg" class="side" aria-labelledby="dlgT"></dialog>
+<dialog id="rep" aria-labelledby="repT"><div class="dh"><h2 id="repT">報告用のまとめ</h2><button data-x>閉じる</button></div><p id="repB"></p><button id="copy" class="main">コピーする</button></dialog>
+<dialog id="help" aria-labelledby="helpT"><div class="dh"><h2 id="helpT">比べ方</h2><button data-x>閉じる</button></div><div id="helpB"></div>
+  <label class="cond">比べる動画の条件：視聴 <select id="min"><option>0</option><option>50</option><option>100</option><option>500</option><option>1000</option><option>5000</option><option>10000</option></select> 回以上</label></dialog>
+<script type="module" src="js/app.js"></script>
+</body></html>
